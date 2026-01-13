@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>게시판 목록</title>
+    <link href="/assets/styles/common.css" rel="stylesheet" type="text/css">
+    <link href="/board/assets/styles/list.css" rel="stylesheet" type="text/css">
+    <script defer src="/assets/scripts/common.js" type="text/javascript"></script>
+    <script defer src="/board/assets/scripts/list.js" type="text/javascript"></script>
+</head>
+<body>
+<th:block th:replace="~{/fragments/common.html :: topNavigator(boards = ${boards})}"></th:block>
+<main id="main">
+    <div class="error not-found" th:if="${board == null}">
+        <h1 class="title">게시판</h1>
+        <span class="message">존재하지 않는 게시판입니다. 주소를 다시 확인해 주세요.</span>
+        <button name="back" type="button" data-object="button" data-color="concept">돌아가기</button>
+    </div>
+    <div class="content-wrapper" th:if="${board != null}">
+        <h1 class="title">게시판</h1>
+        <h2 class="board" th:text="${board.getDisplayText()}"></h2>
+        <table class="table">
+            <thead class="section">
+            <tr class="row">
+                <th class="cell" scope="col">번호</th>
+                <th class="cell -stretch" scope="col">제목</th>
+                <th class="cell" scope="col">작성자</th>
+                <th class="cell" scope="col">조회수</th>
+                <th class="cell" scope="col">날짜</th>
+            </tr>
+            </thead>
+            <tbody class="section">
+            <tr class="row" th:each="article : ${articles}">
+                <th class="cell id" scope="row" th:text="${article.getId()}"></th>
+                <td class="cell title">
+                    <a class="link"
+                       th:href="@{'/article/' (id = ${article.getId()})}"
+                       th:text="${article.getTitle()}"></a>
+                    <span class="comment-count" th:text="${article.getCommentCount()}"></span>
+                </td>
+                <td class="cell nickname" th:text="${article.getUserNickname()}">닉네임</td>
+                <td class="cell view" th:text="${#numbers.formatInteger(article.getView(), 0, 'COMMA')}">51</td>
+                <td class="cell created-at" th:text="${#temporals.format(article.getCreatedAt(), 'yyyy-MM-dd')}">2026-01-07</td>
+            </tr>
+            </tbody>
+        </table>
+        <form novalidate class="search-form" name="searchForm">
+            <input hidden name="id" type="hidden" th:value="${board.getId()}">
+            <label data-object="label" data-name="searchByLabel">
+                <select required name="by" data-object="input" data-component="label.field">
+                    <option value="titleContent" th:selected="${boardSearchVo.getBy() == null || boardSearchVo.getBy().equals('titleContent')}">제목 + 내용</option>
+                    <option value="title" th:selected="${boardSearchVo.getBy() != null && boardSearchVo.getBy().equals('title')}">제목</option>
+                    <option value="nickname" th:selected="${boardSearchVo.getBy() != null && boardSearchVo.getBy().equals('nickname')}">작성자</option>
+                </select>
+            </label>
+            <label data-object="label">
+                <input maxlength="25" minlength="0" name="keyword" data-object="input" data-component="label.field" placeholder="검색어를 입력해 주세요." th:value="${boardSearchVo.getKeyword() == null ? '' : boardSearchVo.getKeyword()}">
+            </label>
+            <button type="submit" data-object="button" data-color="concept">검색</button>
+        </form>
+        <div class="page-container" th:if="${boardSearchVo.getBy() == null || boardSearchVo.getKeyword() == null}">
+            <div class="group" th:if="${boardPageVo.requestPage > boardPageVo.minPage}">
+                <a class="link" th:href="@{'/board/list' (id = ${board.id}, page = ${boardPageVo.minPage})}">&lt;&lt;</a>
+                <a class="link" th:href="@{'/board/list' (id = ${board.id}, page = ${boardPageVo.requestPage - 1})}">&lt;</a>
+            </div>
+            <div class="group">
+                <a th:each="page : ${#numbers.sequence(boardPageVo.startPage, boardPageVo.endPage)}"
+                   th:text="${page}"
+                   th:href="@{'/board/list' (id = ${board.id}, page = ${page})}"
+                   th:class="${page == boardPageVo.requestPage ? 'link -selected' : 'link'}"></a>
+            </div>
+            <div class="group" th:if="${boardPageVo.requestPage < boardPageVo.maxPage}">
+                <a class="link" th:href="@{'/board/list' (id = ${board.id}, page = ${boardPageVo.requestPage + 1})}">&gt;</a>
+                <a class="link" th:href="@{'/board/list' (id = ${board.id}, page = ${boardPageVo.maxPage})}">&gt;&gt;</a>
+            </div>
+        </div>
+        <div class="page-container" th:if="${boardSearchVo.getBy() != null && boardSearchVo.getKeyword() != null}">
+            <div class="group" th:if="${boardPageVo.requestPage > boardPageVo.minPage}">
+                <a class="link" th:href="@{'/board/list' (id = ${board.id}, page = ${boardPageVo.minPage}, by = ${boardSearchVo.by}, keyword = ${boardSearchVo.keyword})}">&lt;&lt;</a>
+                <a class="link" th:href="@{'/board/list' (id = ${board.id}, page = ${boardPageVo.requestPage - 1}, by = ${boardSearchVo.by}, keyword = ${boardSearchVo.keyword})}">&lt;</a>
+            </div>
+            <div class="group">
+                <a th:each="page : ${#numbers.sequence(boardPageVo.startPage, boardPageVo.endPage)}"
+                   th:text="${page}"
+                   th:href="@{'/board/list' (id = ${board.id}, page = ${page}, by = ${boardSearchVo.by}, keyword = ${boardSearchVo.keyword})}"
+                   th:class="${page == boardPageVo.requestPage ? 'link -selected' : 'link'}"></a>
+            </div>
+            <div class="group" th:if="${boardPageVo.requestPage < boardPageVo.maxPage}">
+                <a class="link" th:href="@{'/board/list' (id = ${board.id}, page = ${boardPageVo.requestPage + 1}, by = ${boardSearchVo.by}, keyword = ${boardSearchVo.keyword})}">&gt;</a>
+                <a class="link" th:href="@{'/board/list' (id = ${board.id}, page = ${boardPageVo.maxPage}, by = ${boardSearchVo.by}, keyword = ${boardSearchVo.keyword})}">&gt;&gt;</a>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

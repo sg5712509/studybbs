@@ -1,0 +1,28 @@
+@use "sass:color";
+@import "../../../assets/styles/def";
+
+#main {
+    @include flex(column, center, center, 1rem);
+    flex-grow: 1;
+    flex-shrink: 1;
+
+    > .login-form {
+        @include flex(column, stretch, flex-start, 0.5rem);
+        width: 20rem;
+
+        > .title {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        > .menu {
+            @include flex(column, stretch, flex-start, 0.25rem);
+            margin-top: 1rem;
+
+            > .item {
+                @include flex(row, center, flex-start, 0.5rem);
+            }
+        }
+    }
+}

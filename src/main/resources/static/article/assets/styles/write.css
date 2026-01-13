@@ -1,0 +1,98 @@
+#main {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+}
+#main > * {
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+#main > .-flex-stretch {
+  flex-grow: 1;
+  flex-shrink: 1;
+}
+#main {
+  flex-grow: 1;
+  flex-shrink: 1;
+}
+#main > .error {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+}
+#main > .error > * {
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+#main > .error > .-flex-stretch {
+  flex-grow: 1;
+  flex-shrink: 1;
+}
+#main > .error {
+  padding: 2.5rem 0;
+}
+#main > .error > .title {
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+#main > .write-form {
+  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  justify-content: flex-start;
+}
+#main > .write-form > * {
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+#main > .write-form > .-flex-stretch {
+  flex-grow: 1;
+  flex-shrink: 1;
+}
+#main > .write-form {
+  width: 40rem;
+}
+#main > .write-form > [data-name=writeContentLabel] :root {
+  --ck-font-face: "Pretendard";
+}
+#main > .write-form > [data-name=writeContentLabel] h1, #main > .write-form > [data-name=writeContentLabel] h2, #main > .write-form > [data-name=writeContentLabel] h3, #main > .write-form > [data-name=writeContentLabel] h4, #main > .write-form > [data-name=writeContentLabel] h5, #main > .write-form > [data-name=writeContentLabel] h6 {
+  font: revert;
+  margin-block: revert;
+  margin-inline: revert;
+}
+#main > .write-form > [data-name=writeContentLabel] ol, #main > .write-form > [data-name=writeContentLabel] ul {
+  list-style-type: revert;
+  margin-block: revert;
+  padding-inline: revert;
+}
+#main > .write-form > .title {
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+#main > .write-form > .board {
+  font-size: 1.125rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+}
+#main > .write-form > .button-container {
+  align-items: stretch;
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+  justify-content: flex-start;
+}
+#main > .write-form > .button-container > * {
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+#main > .write-form > .button-container > .-flex-stretch {
+  flex-grow: 1;
+  flex-shrink: 1;
+}
+
+/*# sourceMappingURL=write.css.map */

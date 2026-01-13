@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+
+<nav id="topNavigator" th:fragment="topNavigator(boards)" th:with="isSigned = ${session.sessionUser != null}">
+    <ul class="list board-list -flex-stretch">
+        <li class="item" th:each="board : ${boards}">
+            <a class="link"
+               th:text="${board.getDisplayText()}"
+               th:href="@{'/board/list' (id = ${board.getId()})}"></a>
+        </li>
+<!--        <li class="item">-->
+<!--            <a class="link" href="/board/list?id=notice">공지사항</a>-->
+<!--        </li>-->
+<!--        <li class="item">-->
+<!--            <a class="link" href="/board/list?id=free">자유게시판</a>-->
+<!--        </li>-->
+<!--        <li class="item">-->
+<!--            <a class="link" href="/board/list?id=qna">Q&A</a>-->
+<!--        </li>-->
+    </ul>
+    <ul class="list user-list">
+        <li class="item">
+            <a class="link" href="/user/login" th:if="${isSigned == false}">로그인</a>
+        </li>
+        <li class="item">
+            <a class="link" href="/user/logout" th:if="${isSigned == true}">로그아웃</a>
+        </li>
+        <li class="item">
+            <a class="link" href="/user/my" th:if="${isSigned == true}">마이페이지</a>
+        </li>
+    </ul>
+</nav>
+
+</body>
+</html>

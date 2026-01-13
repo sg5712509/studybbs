@@ -1,0 +1,26 @@
+$global-color-concept: #a6a09b;
+$global-color-highlight: #2b7fff;
+$global-color-invalid: #ff6467;
+$global-color-warning: #ff8904;
+
+$global-background-color: #f5f5f4;
+$global-border-color: darken($global-background-color, 5%);
+$global-text-color: #212121;
+
+@mixin flex($flex-direction, $align-items, $justify-content, $gap: 0) {
+    align-items: $align-items;
+    display: flex;
+    flex-direction: $flex-direction;
+    gap: $gap;
+    justify-content: $justify-content;
+
+    > * {
+        flex-grow: 0;
+        flex-shrink: 0;
+    }
+
+    > .-flex-stretch {
+        flex-grow: 1;
+        flex-shrink: 1;
+    }
+}

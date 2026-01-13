@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yhp.studybbs.mappers.UserMapper">
+    <select id="selectByEmail" resultType="com.yhp.studybbs.entities.UserEntity">
+        SELECT `email`    AS `email`,
+               `password` AS `password`,
+               `nickname` AS `nickname`,
+               `is_admin` AS `isAdmin`
+        FROM `study_bbs`.`users`
+        WHERE `email` = #{email}
+        LIMIT 1
+    </select>
+</mapper>

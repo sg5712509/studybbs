@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>로그인 - Study BBS</title>
+    <link href="/assets/styles/common.css" rel="stylesheet" type="text/css">
+    <link href="/user/assets/styles/login.css" rel="stylesheet" type="text/css">
+    <script defer src="/assets/scripts/common.js" type="text/javascript"></script>
+    <script defer src="/user/assets/scripts/login.js" type="text/javascript"></script>
+</head>
+<body>
+<th:block th:replace="~{/fragments/common.html :: topNavigator(boards = ${boards})}"></th:block>
+<main id="main">
+    <form novalidate class="login-form" name="loginForm">
+        <h1 class="title">로그인</h1>
+        <label data-object="label" data-name="loginEmailLabel">
+            <span data-component="label.caption">이메일</span>
+            <input autofocus required autocomplete="email" maxlength="50" minlength="8" name="email" spellcheck="false" type="email" data-object="input" data-component="label.field">
+            <span data-component="label.messageWrapper label.warningWrapper">
+                <span data-component="label.messageIcon"></span>
+                <span data-component="label.messageCaption">이메일을 입력해 주세요.</span>
+            </span>
+        </label>
+        <label data-object="label" data-name="loginPasswordLabel">
+            <span data-component="label.caption">비밀번호</span>
+            <input required autocomplete="off" maxlength="50" minlength="6" name="password" spellcheck="false" type="password" data-object="input" data-component="label.field">
+            <span data-component="label.messageWrapper label.warningWrapper">
+                <span data-component="label.messageIcon"></span>
+                <span data-component="label.messageCaption">비밀번호를 입력해 주세요.</span>
+            </span>
+        </label>
+        <label data-object="checkLabel" data-name="loginRememberCheckLabel">
+            <input hidden name="remember" type="checkbox" data-component="checkLabel.input">
+            <span data-component="checkLabel.box"></span>
+            <span data-component="checkLabel.caption">이메일을 기억할까요?</span>
+        </label>
+        <button name="submit" type="submit" data-object="button" data-color="concept">로그인</button>
+        <ul class="menu">
+            <li class="item">
+                <span class="caption">아직 계정이 없으신가요?</span>
+                <a class="link" href="#">회원가입</a>
+            </li>
+            <li class="item">
+                <span class="caption">계정 정보를 분실하셨나요?</span>
+                <a class="link" href="#">계정 복구</a>
+            </li>
+        </ul>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yhp.studybbs.mappers.ArticleMapper">
+    <delete id="delete">
+        DELETE
+        FROM `study_bbs`.`articles`
+        WHERE `id` = #{id}
+        LIMIT 1
+    </delete>
+
+    <insert id="insert"
+            useGeneratedKeys="true"
+            keyColumn="id"
+            keyProperty="id">
+        INSERT INTO `study_bbs`.`articles` (`board_id`, `user_email`, `title`, `content`, `view`, `created_at`, `updated_at`)
+        VALUES (#{article.boardId},
+                #{article.userEmail},
+                #{article.title},
+                #{article.content},
+                #{article.view},
+                #{article.createdAt},
+                #{article.updatedAt})
+    </insert>
+
+    <select id="selectById"
+            resultType="com.yhp.studybbs.vos.ArticleVo">
+        SELECT `t1`.`id`         AS `id`,
+               `t1`.`board_id`   AS `boardId`,
+               `t1`.`user_email` AS `userEmail`,
+               `t1`.`title`      AS `title`,
+               `t1`.`content`    AS `content`,
+               `t1`.`view`       AS `view`,
+               `t1`.`created_at` AS `createdAt`,
+               `t1`.`updated_at` AS `updatedAt`,
+               `t2`.`nickname`   AS `userNickname`
+        FROM `study_bbs`.`articles` AS `t1`
+                 LEFT JOIN `study_bbs`.`users` AS `t2` ON `t2`.`email` = `t1`.`user_email`
+        WHERE `t1`.`id` = #{id}
+        LIMIT 1
+    </select>
+
+    <select id="selectAllByBoardId"
+            resultType="com.yhp.studybbs.vos.ArticleVo">
+        SELECT `t1`.`id`         AS `id`,
+               `t1`.`board_id`   AS `boardId`,
+               `t1`.`user_email` AS `userEmail`,
+               `t1`.`title`      AS `title`,
+               `t1`.`content`    AS `content`,
+               `t1`.`view`       AS `view`,
+               `t1`.`created_at` AS `createdAt`,
+               `t1`.`updated_at` AS `updatedAt`,
+               `t2`.`nickname`   AS `userNickname`,
+               (SELECT COUNT(0)
+                FROM `study_bbs`.`comments` AS `ti`
+                WHERE `ti`.`article_id` = `t1`.`id`) AS `commentCount`
+        FROM `study_bbs`.`articles` AS `t1`
+                 LEFT JOIN `study_bbs`.`users` AS `t2` ON `t2`.`email` = `t1`.`user_email`
+        WHERE `t1`.`board_id` = #{boardId}
+        ORDER BY `t1`.`id` DESC
+        LIMIT #{boardPage.rowCount} OFFSET #{boardPage.dbOffset}
+    </select>
+
+    <select id="selectAllByBoardSearch"
+            resultType="com.yhp.studybbs.vos.ArticleVo">
+        SELECT `t1`.`id`         AS `id`,
+               `t1`.`board_id`   AS `boardId`,
+               `t1`.`user_email` AS `userEmail`,
+               `t1`.`title`      AS `title`,
+               `t1`.`content`    AS `content`,
+               `t1`.`view`       AS `view`,
+               `t1`.`created_at` AS `createdAt`,
+               `t1`.`updated_at` AS `updatedAt`,
+               `t2`.`nickname`   AS `userNickname`,
+               (SELECT COUNT(0)
+                FROM `study_bbs`.`comments` AS `ti`
+                WHERE `ti`.`article_id` = `t1`.`id`) AS `commentCount`
+        FROM `study_bbs`.`articles` AS `t1`
+                 LEFT JOIN `study_bbs`.`users` AS `t2` ON `t2`.`email` = `t1`.`user_email`
+        WHERE `t1`.`board_id` = #{boardSearch.id}
+        <if test="boardSearch.by.equals('titleContent')">
+            AND (`t1`.`title` LIKE CONCAT('%', #{boardSearch.keyword}, '%')
+              OR `t1`.`content` LIKE CONCAT('%', #{boardSearch.keyword}, '%'))
+        </if>
+        <if test="boardSearch.by.equals('title')">
+            AND `t1`.`title` LIKE CONCAT('%', #{boardSearch.keyword}, '%')
+        </if>
+        <if test="boardSearch.by.equals('nickname')">
+            AND `t2`.`nickname` = #{boardSearch.keyword}
+        </if>
+        ORDER BY `t1`.`id` DESC
+        LIMIT #{boardPage.rowCount} OFFSET #{boardPage.dbOffset}
+    </select>
+
+    <select id="selectCountByBoardId"
+            resultType="java.lang.Integer">
+        SELECT COUNT(0)
+        FROM `study_bbs`.`articles`
+        WHERE `board_id` = #{boardId}
+    </select>
+    
+    <select id="selectCountByBoardSearch" 
+            resultType="java.lang.Integer">
+        SELECT COUNT(0)
+        FROM `study_bbs`.`articles` AS `t1`
+        <if test="boardSearch.by.equals('nickname')">
+            LEFT JOIN `study_bbs`.`users` AS `t2` ON `t2`.`email` = `t1`.`user_email`
+        </if>
+        WHERE `board_id` = #{boardSearch.id}
+        <if test="boardSearch.by.equals('titleContent')">
+            AND (`t1`.`title` LIKE CONCAT('%', #{boardSearch.keyword}, '%')
+              OR `t1`.`content` LIKE CONCAT('%', #{boardSearch.keyword}, '%'))
+        </if>
+        <if test="boardSearch.by.equals('title')">
+            AND `t1`.`title` LIKE CONCAT('%', #{boardSearch.keyword}, '%')
+        </if>
+        <if test="boardSearch.by.equals('nickname')">
+            AND `t2`.`nickname` = #{boardSearch.keyword}
+        </if>
+    </select>
+
+    <update id="update">
+        UPDATE `study_bbs`.`articles`
+        SET `board_id`   = #{article.boardId},
+            `user_email` = #{article.userEmail},
+            `title`      = #{article.title},
+            `content`    = #{article.content},
+            `view`       = #{article.view},
+            `created_at` = #{article.createdAt},
+            `updated_at` = #{article.updatedAt}
+        WHERE `id` = #{article.id}
+        LIMIT 1
+    </update>
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
